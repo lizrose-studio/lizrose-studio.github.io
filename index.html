@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Name – Interactive Art</title>
+<meta name="claude:search" content="A portfolio and project blog template for a digital artist making interactive real-time work in TouchDesigner and Unreal Engine. Dark night-time look with glowing neon colours, a filterable grid of projects, project detail pages and an About the artist page. Similar to a club-night poster crossed with a folklore storybook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0920;--ink:#efeaff;--muted:#a9a1d6;--line:#2e2658;--magenta:#ff3fb4;--cyan:#3ff2ff;--amber:#ffb84a;--violet:#9b6bff;--orb:.5;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f2eeff;--ink:#1b1141;--muted:#574e8e;--line:#cdc4f3;--magenta:#c8137f;--cyan:#067f93;--amber:#a85f00;--violet:#5a2fd0;--orb:.22;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 Newsreader,Georgia,serif;position:relative;overflow-x:hidden}
+.orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orbs i{position:absolute;border-radius:50%;filter:blur(80px);opacity:var(--orb);animation:drift 38s ease-in-out infinite alternate}
+.orbs i:nth-child(1){width:40vmax;height:40vmax;background:var(--magenta);left:-10vmax;top:-8vmax}
+.orbs i:nth-child(2){width:36vmax;height:36vmax;background:var(--cyan);right:-12vmax;top:30vh;animation-delay:-12s}
+.orbs i:nth-child(3){width:34vmax;height:34vmax;background:var(--violet);left:25vw;bottom:-18vmax;animation-delay:-24s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.orbs i{animation:none}}
+a{color:var(--cyan);text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{position:relative;z-index:1;max-width:70rem;margin:0 auto;padding:0 1.25rem}
+.prose{max-width:40rem}
+header .bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.5rem 0}
+.brand{font:800 1.25rem Syne,system-ui,sans-serif;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:1.25rem;align-items:center;font:600 .95rem Syne,system-ui,sans-serif}
+nav a{color:var(--muted);text-decoration:none}nav a:hover,nav a[aria-current="page"]{color:var(--ink)}
+.chip,.theme{font:600 .85rem Syne,system-ui,sans-serif;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:.35rem .9rem;cursor:pointer}
+.chip[aria-pressed="true"]{color:var(--bg);background:var(--cyan);border-color:var(--cyan)}
+h1,h2,h3{font-family:Syne,system-ui,sans-serif;line-height:1.1;margin:0 0 .6rem}
+.hero{padding:4rem 0 3rem}
+.hero h1{font-size:clamp(2.5rem,8vw,5.2rem);font-weight:800;letter-spacing:-.02em;max-width:14ch;text-shadow:0 0 32px color-mix(in srgb,var(--magenta) 65%,transparent),0 0 4px color-mix(in srgb,var(--magenta) 50%,transparent)}
+.hero p{max-width:34rem;color:var(--muted);font-size:1.15rem}
+.filters{display:flex;gap:.6rem;flex-wrap:wrap;margin:0 0 1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.75rem}
+.card{display:block;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:.75rem .75rem 1.1rem;background:color-mix(in srgb,var(--bg) 70%,transparent);transition:box-shadow .25s,border-color .25s}
+.card:hover,.card:focus-visible{border-color:var(--c1);box-shadow:0 0 30px color-mix(in srgb,var(--c1) 45%,transparent)}
+.card h3{font-size:1.3rem;margin:.9rem .4rem .3rem}
+.card p{margin:.2rem .4rem;color:var(--muted);font-size:.98rem;line-height:1.5}
+.card .tools{color:var(--c1);font:600 .85rem Syne,system-ui,sans-serif;margin-top:.6rem}
+.scene{aspect-ratio:16/10;border-radius:8px;position:relative;overflow:hidden;background:radial-gradient(60% 70% at 72% 115%,var(--c1),transparent 62%),radial-gradient(45% 55% at 18% 25%,var(--c2),transparent 70%),linear-gradient(#150e36,#06041a)}
+.scene::after{content:"";position:absolute;width:15%;aspect-ratio:1;border-radius:50%;right:16%;top:14%;background:#fff;box-shadow:0 0 28px 8px var(--c1),0 0 90px 24px var(--c2);opacity:.9}
+.scene.big{aspect-ratio:21/9;border-radius:12px;margin:0 0 2rem}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1.5rem;margin:1.5rem 0;padding:1.1rem 1.25rem;border-left:3px solid var(--c1);background:color-mix(in srgb,var(--c1) 8%,transparent)}
+dt{color:var(--muted)}dd{margin:0}
+.back{display:inline-block;margin:1rem 0 1.5rem;font:600 .95rem Syne,system-ui,sans-serif}
+.proj h1{font-size:clamp(2rem,6vw,3.4rem);text-shadow:0 0 28px color-mix(in srgb,var(--c1) 60%,transparent)}
+.about{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);gap:2.5rem;padding:2rem 0}
+.portrait{aspect-ratio:4/5;border-radius:12px;display:grid;place-items:center;font:800 3rem Syne,system-ui,sans-serif;color:#fff;text-shadow:0 0 20px #fff}
+.about h2{font-size:1.4rem;margin-top:2rem}
+.about ul{padding-left:1.2rem}
+@media (max-width:42rem){.about{grid-template-columns:1fr}.portrait{max-width:14rem}dl{grid-template-columns:1fr}}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4rem;padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+<header><div class="wrap"><div class="bar">
+  <a class="brand" href="#" id="brand"></a>
+  <nav><a href="#" id="n-work">Work</a><a href="#about" id="n-about">About</a><button class="theme" id="theme" type="button" aria-label="Switch between night and day colours">Daylight</button></nav>
+</div></div></header>
+<main><div class="wrap" id="view"></div></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script>
+/* ===== EDIT THIS SECTION TO MAKE THE SITE YOURS ===== */
+var SITE={
+  name:"Your Name",
+  headline:"Interactive worlds for after dark",
+  intro:"Real-time art rooted in club culture, fantasy and folklore, built in TouchDesigner and Unreal Engine.",
+  email:"hello@example.com",
+  links:[{label:"Instagram",url:"https://instagram.com/"},{label:"Vimeo",url:"https://vimeo.com/"}],
+  statement:["I make interactive work that feels like the hour after midnight: dark rooms, lantern light, bass you can feel in your ribs. My practice draws on club culture and on the old stories we tell about forests, thresholds and things that glow in the dark.","Replace this with your own artist statement. Two or three short paragraphs works well: what you make, what pulls you towards it, and what you hope people feel."],
+  tools:["TouchDesigner","Unreal Engine","Audio-reactive visuals","Real-time installation"],
+  shows:["Show or festival name, City, 2026","Talk or residency, City, 2025","Club night visuals, Venue, 2025"]
+};
+// Add a project by copying one object. Keep each id to letters, digits and hyphens.
+// hue and hue2 can be: magenta, cyan, amber, violet
+var PROJECTS=[
+{id:"moth-hour",title:"Moth Hour",year:"2026",format:"Audio-reactive installation",tools:["TouchDesigner"],hue:"magenta",hue2:"violet",
+ summary:"A swarm of luminous moths that drifts toward the loudest part of the dancefloor.",
+ body:["Moth Hour began with a simple image: hundreds of glowing insects circling a speaker stack as if it were a streetlamp.","Live audio drives the swarm in TouchDesigner. Kicks scatter them, sustained synths pull them into slow spirals, and silence lets them settle on the walls.","Replace this text with the story of your project, how you made it, and what you learned."],
+ link:{label:"Watch the documentation",url:"https://vimeo.com/"}},
+{id:"hollow-dancefloor",title:"The Hollow Dancefloor",year:"2026",format:"Explorable real-time world",tools:["Unreal Engine"],hue:"cyan",hue2:"amber",
+ summary:"A woodland rave at dusk, lit by will-o’-the-wisps that react to the music.",
+ body:["Walk into a clearing where the trees have been hollowed out into speaker cabinets and the only light comes from drifting wisps.","Built in Unreal Engine with Niagara particles and a custom lighting setup, the world shifts colour as the soundtrack moves through its movements.","Add details here about the interaction, the audience and where it has been shown."],link:null},
+{id:"salt-circle",title:"Salt Circle",year:"2025",format:"Live visuals set",tools:["TouchDesigner","Unreal Engine"],hue:"amber",hue2:"magenta",
+ summary:"A ritual circle rendered in light, performed live alongside a club set.",
+ body:["Salt Circle treats the dancefloor as a threshold. A ring of light grows, breaks and re-forms in response to the DJ and to the crowd.","TouchDesigner handles the performance layer and sends data to Unreal Engine for the final render.","Replace this with your own process notes, images and credits."],link:null}
+];
+/* ===== END OF EDIT SECTION ===== */
+var view=document.getElementById("view"),root=document.documentElement,filter="All";
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hues(p){return "--c1:var(--"+p.hue+");--c2:var(--"+p.hue2+")"}
+function work(){
+  document.title=SITE.name+" – Interactive Art";
+  var all=["All","TouchDesigner","Unreal Engine"];
+  var chips=all.map(function(t){return '<button class="chip" type="button" data-f="'+t+'" aria-pressed="'+(t===filter)+'">'+t+'</button>'}).join("");
+  var cards=PROJECTS.filter(function(p){return filter==="All"||p.tools.indexOf(filter)>-1}).map(function(p){
+    return '<a class="card" href="#project-'+p.id+'" style="'+hues(p)+'"><div class="scene" role="img" aria-label="Placeholder artwork for '+esc(p.title)+'"></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><p class="tools">'+esc(p.tools.join(", "))+'</p></a>'}).join("");
+  view.innerHTML='<section class="hero"><h1>'+esc(SITE.headline)+'</h1><p>'+esc(SITE.intro)+'</p></section><div class="filters" role="group" aria-label="Filter projects by tool">'+chips+'</div><div class="grid">'+cards+'</div>';
+  view.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){filter=b.getAttribute("data-f");work()}});
+}
+function project(id){
+  var p=PROJECTS.filter(function(x){return x.id===id})[0];if(!p)return work();
+  document.title=p.title+" – "+SITE.name;
+  var link=p.link?'<p><a href="'+esc(p.link.url)+'" rel="noopener">'+esc(p.link.label)+'</a></p>':"";
+  view.innerHTML='<div class="proj" style="'+hues(p)+'"><a class="back" href="#">Back to work</a><div class="scene big" role="img" aria-label="Placeholder artwork for '+esc(p.title)+'"></div><div class="prose"><h1>'+esc(p.title)+'</h1><dl><dt>Year</dt><dd>'+p.year+'</dd><dt>Format</dt><dd>'+esc(p.format)+'</dd><dt>Made with</dt><dd>'+esc(p.tools.join(", "))+'</dd></dl>'+p.body.map(function(t){return '<p>'+esc(t)+'</p>'}).join("")+link+'</div></div>';
+  window.scrollTo(0,0);
+}
+function about(){
+  document.title="About – "+SITE.name;
+  var ini=SITE.name.split(" ").map(function(w){return w.charAt(0)}).join("").slice(0,2);
+  view.innerHTML='<div class="about"><div class="portrait" role="img" aria-label="Placeholder portrait" style="background:radial-gradient(70% 60% at 30% 20%,var(--cyan),transparent 65%),radial-gradient(80% 70% at 80% 100%,var(--magenta),transparent 60%),linear-gradient(#1a1145,#08051f)">'+esc(ini)+'</div><div class="prose"><h1>About '+esc(SITE.name)+'</h1>'+SITE.statement.map(function(t){return '<p>'+esc(t)+'</p>'}).join("")+'<h2>What I work with</h2><ul>'+SITE.tools.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul><h2>Selected shows and talks</h2><ul>'+SITE.shows.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul><h2>Get in touch</h2><p><a href="mailto:'+esc(SITE.email)+'">'+esc(SITE.email)+'</a></p><p>'+SITE.links.map(function(l){return '<a href="'+esc(l.url)+'" rel="noopener">'+esc(l.label)+'</a>'}).join(" &nbsp; ")+'</p></div></div>';
+  window.scrollTo(0,0);
+}
+function route(){
+  var h=location.hash.replace("#","");
+  document.getElementById("n-about").setAttribute("aria-current",h==="about"?"page":"false");
+  document.getElementById("n-work").setAttribute("aria-current",h!=="about"?"page":"false");
+  if(h==="about")about();else if(h.indexOf("project-")===0)project(h.slice(8));else work();
+}
+document.getElementById("brand").textContent=SITE.name;
+document.getElementById("foot").textContent="© 2026 "+SITE.name+". All artwork copyright the artist.";
+window.addEventListener("hashchange",route);route();
+var btn=document.getElementById("theme");
+function lbl(){btn.textContent=root.getAttribute("data-theme")==="light"?"Night":"Daylight"}
+btn.onclick=function(){root.setAttribute("data-theme",root.getAttribute("data-theme")==="light"?"dark":"light");lbl()};lbl();
+</script>
+</body>
+</html>
